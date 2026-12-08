@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b79cff">
+<title>A Little Surprise For You</title>
+<link rel="icon" type="image/svg+xml" href="assets/decor/heart.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main id="app">
+
+  <!-- 1. PIN -->
+  <section class="scene active" id="scene-pin" aria-label="Masukkan PIN">
+    <div class="wrap pin-wrap">
+      <div class="lock" id="lock" aria-hidden="true">
+        <svg viewBox="0 0 64 80" width="92" height="115">
+          <defs>
+            <linearGradient id="lockG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#e6d7ff"/>
+            </linearGradient>
+          </defs>
+          <path class="shackle" d="M18 36V24a14 14 0 0 1 28 0v12" fill="none" stroke="url(#lockG)" stroke-width="7" stroke-linecap="round"/>
+          <rect x="8" y="34" width="48" height="40" rx="11" fill="url(#lockG)"/>
+          <circle cx="32" cy="50" r="5.5" fill="#8b66e0"/>
+          <rect x="30" y="52" width="4" height="12" rx="2" fill="#8b66e0"/>
+        </svg>
+      </div>
+      <h1 class="script pin-title">A Little Surprise For You</h1>
+      <p class="pin-sub">Enter Your Secret PIN</p>
+      <div class="pin-dots" id="pinDots" aria-hidden="true"></div>
+      <p class="pin-msg" id="pinMsg" role="alert" aria-live="assertive"></p>
+      <div class="keypad" id="keypad"></div>
+    </div>
+  </section>
+
+  <!-- Splash branding -->
+  <section class="scene" id="scene-splash" aria-label="Pembuka">
+    <div class="wrap center">
+      <div class="brand">
+        <p class="brand-1">SADEWA PRESENTS</p>
+        <p class="brand-2">A SPECIAL BIRTHDAY SURPRISE</p>
+        <p class="brand-3">FOR KHEYLA HANUM PRATIWI ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OPENING -->
+  <section class="scene" id="scene-opening" aria-label="Opening">
+    <div class="wrap center">
+      <h1 class="op-title"><span class="typed" id="opTitle"></span></h1>
+      <p class="op-sub script"><span class="typed" id="opSub"></span></p>
+      <p class="op-para"><span class="typed" id="opPara"></span></p>
+      <button class="btn pop-hidden" id="btnStart" type="button">Mulai Kejutan</button>
+      <p class="hint">ketuk layar untuk melewati animasi ketik</p>
+    </div>
+  </section>
+
+  <!-- 4. CERITA SPESIAL -->
+  <section class="scene" id="scene-story" aria-label="Cerita spesial">
+    <div class="wrap">
+      <p class="eyebrow">chapter 01</p>
+      <h2 class="title">Before Your Special Day</h2>
+      <div class="glass card seq" id="storyCard">
+        <p>Hei, Kheyla. Aku ingin kamu tahu bahwa perjalanan hidup nggak selalu harus sempurna untuk bisa disebut indah.</p>
+        <p>Ada hari ketika semuanya terasa mudah, ada juga hari ketika hal kecil saja terasa berat.</p>
+        <p>Tapi kamu sudah sampai sejauh ini. Jangan lupa menghargai dirimu sendiri atas semua hal yang sudah berhasil kamu lewati.</p>
+        <p>Kamu nggak harus selalu kuat. Kamu juga boleh lelah, boleh istirahat, dan boleh mengambil waktu untuk dirimu sendiri.</p>
+      </div>
+      <button class="btn pop-hidden" data-next="message" type="button">Lanjut</button>
+    </div>
+  </section>
+
+  <!-- 5. PESAN -->
+  <section class="scene" id="scene-message" aria-label="Pesan untuk Kheyla">
+    <div class="wrap">
+      <p class="eyebrow">chapter 02</p>
+      <h2 class="title">Something I Want You To Remember</h2>
+      <div class="glass card seq big-lines" id="messageCard">
+        <p>Jangan terlalu keras kepada dirimu sendiri.</p>
+        <p>Jangan merasa harus menjadi seperti orang lain agar bisa dianggap cukup.</p>
+        <p>Kamu punya perjalananmu sendiri, punya waktu sendiri, dan punya cerita yang berbeda.</p>
+        <p>Aku berharap kamu selalu bisa menemukan kebahagiaan dalam hal-hal sederhana.</p>
+        <p>Tetaplah menjadi dirimu sendiri dan jangan pernah berhenti menghargai dirimu.</p>
+      </div>
+      <button class="btn pop-hidden" data-next="wishes" type="button">Lanjut</button>
+    </div>
+  </section>
+
+  <!-- 6. HARAPAN -->
+  <section class="scene" id="scene-wishes" aria-label="Harapan dan doa">
+    <div class="wrap">
+      <p class="eyebrow">chapter 03</p>
+      <h2 class="title">My Wishes For You</h2>
+      <p class="lead">Ketuk setiap kartu untuk membukanya satu per satu.</p>
+      <div class="wishes" id="wishGrid"></div>
+      <p class="counter" id="wishCount">0 / 7 terbuka</p>
+      <button class="btn" data-next="gallery" type="button">Lanjut</button>
+    </div>
+  </section>
+
+  <!-- 7. GALERI -->
+  <section class="scene" id="scene-gallery" aria-label="Galeri foto">
+    <div class="wrap">
+      <p class="eyebrow">chapter 04</p>
+      <h2 class="title">Beautiful Memories</h2>
+      <div class="stage" id="stage">
+        <button class="nav prev" id="galPrev" type="button" aria-label="Foto sebelumnya">‹</button>
+        <figure class="polaroid main" id="mainPolaroid" tabindex="0" role="button" aria-label="Perbesar foto">
+          <div class="ph">
+            <img class="a show" alt="" draggable="false">
+            <img class="b" alt="" draggable="false">
+          </div>
+          <figcaption class="cap" id="galCap"></figcaption>
+        </figure>
+        <button class="nav next" id="galNext" type="button" aria-label="Foto berikutnya">›</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="hint">ketuk foto untuk memperbesar</p>
+      <button class="btn" data-next="birthday" type="button">Lanjut</button>
+    </div>
+  </section>
+
+  <!-- 8. ULANG TAHUN -->
+  <section class="scene" id="scene-birthday" aria-label="Ucapan ulang tahun">
+    <div class="balloons" id="balloons" aria-hidden="true"></div>
+    <div class="wrap center">
+      <h2 class="title bday">HAPPY BIRTHDAY, KHEYLA! 🎂</h2>
+      <div class="cake" id="cake" aria-hidden="true">
+        <div class="candles">
+          <i class="candle c1"><b class="flame"></b></i>
+          <i class="candle c2"><b class="flame"></b></i>
+          <i class="candle c3"><b class="flame"></b></i>
+        </div>
+        <div class="layer l3"></div>
+        <div class="layer l2"></div>
+        <div class="layer l1"></div>
+        <div class="plate"></div>
+      </div>
+      <button class="btn ghost" id="btnBlow" type="button">Tiup Lilin 🕯️</button>
+      <p class="wish-line" id="wishLine">Make a wish… ✨</p>
+      <div class="glass card bday-card">
+        <p><strong>Selamat bertambah usia, Kheyla!</strong></p>
+        <p>Hari ini adalah hari spesialmu. Semoga bertambahnya usia membawa banyak kebahagiaan, pengalaman baru, dan kesempatan untuk mewujudkan semua impianmu.</p>
+        <p>Teruslah tumbuh menjadi seseorang yang kamu banggakan.</p>
+        <p>Jangan takut mencoba, jangan takut bermimpi, dan jangan pernah berhenti percaya pada dirimu sendiri.</p>
+        <p>Kamu pantas mendapatkan banyak hal baik.</p>
+      </div>
+      <button class="btn" data-next="letter" type="button">Baca Surat dari SADEWA</button>
+    </div>
+  </section>
+
+  <!-- 9. SURAT -->
+  <section class="scene" id="scene-letter" aria-label="Surat dari SADEWA">
+    <div class="wrap center">
+      <p class="eyebrow">chapter 06</p>
+      <h2 class="title">A Letter From Me To You</h2>
+      <button class="envelope" id="envelope" type="button" aria-label="Buka amplop">
+        <span class="env-back"></span>
+        <span class="env-flap"></span>
+        <span class="env-front"></span>
+        <span class="env-seal">❤</span>
+        <span class="env-tap">ketuk untuk membuka</span>
+      </button>
+      <article class="paper" id="paper" hidden>
+        <p class="hand" id="letterText"></p>
+      </article>
+      <button class="btn pop-hidden" id="btnLetterNext" data-next="gift" type="button">Satu Hal Lagi…</button>
+    </div>
+  </section>
+
+  <!-- 10. HADIAH TERKUNCI -->
+  <section class="scene" id="scene-gift" aria-label="Hadiah terakhir">
+    <div class="rays" id="rays" aria-hidden="true"></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="wrap center">
+      <h2 class="title gift-title">ONE LAST THING FOR YOU...</h2>
+      <p class="lead" id="giftLead">Your final surprise is waiting...</p>
+
+      <div class="giftbox" id="giftbox" aria-hidden="true">
+        <div class="gb-glow"></div>
+        <div class="gb-body"></div>
+        <div class="gb-lid"><i class="bow"></i></div>
+        <div class="gb-lock" id="gbLock">
+          <svg viewBox="0 0 64 80" width="54" height="68">
+            <defs>
+              <linearGradient id="lockG2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff6c9"/>
+                <stop offset="1" stop-color="#f2b84b"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 36V24a14 14 0 0 1 28 0v12" fill="none" stroke="url(#lockG2)" stroke-width="7" stroke-linecap="round"/>
+            <rect x="8" y="34" width="48" height="40" rx="11" fill="url(#lockG2)"/>
+            <circle cx="32" cy="50" r="5.5" fill="#9a6a12"/>
+            <rect x="30" y="52" width="4" height="12" rx="2" fill="#9a6a12"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="countdown" id="countdown" role="timer" aria-live="off">
+        <div><b id="cdD">00</b><span>hari</span></div>
+        <div><b id="cdH">00</b><span>jam</span></div>
+        <div><b id="cdM">00</b><span>menit</span></div>
+        <div><b id="cdS">00</b><span>detik</span></div>
+      </div>
+      <p class="come-back" id="comeBack">Come back on December 13th</p>
+      <p class="small" id="giftWhen">13 Desember 2026 · 00.00 WIB</p>
+      <button class="btn locked" id="btnGift" type="button" aria-disabled="true">🔒 Buka Hadiah</button>
+      <p class="small" id="jktNow"></p>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="scene" id="scene-final" aria-label="Hadiah terakhir terbuka">
+    <div class="wrap center">
+      <p class="eyebrow">the final surprise</p>
+      <h2 class="title">Your Final Surprise 🎁</h2>
+      <p class="lead">Untuk Kheyla, dari SADEWA.</p>
+      <div id="finalSlots" class="final-slots"></div>
+      <div class="brand small-brand">
+        <p class="brand-1">SADEWA PRESENTS</p>
+        <p class="brand-2">A SPECIAL BIRTHDAY SURPRISE</p>
+        <p class="brand-3">FOR KHEYLA HANUM PRATIWI ❤️</p>
+      </div>
+      <button class="btn ghost" id="btnReplay" type="button">Putar Ulang Kejutan</button>
+    </div>
+  </section>
+
+</main>
+
+<nav id="dots" aria-label="Navigasi bagian" hidden></nav>
+<button id="music" type="button" aria-label="Putar atau jeda musik" hidden>♪</button>
+
+<div id="lightbox" aria-hidden="true">
+  <img alt="">
+  <p id="lbCap"></p>
+  <button id="lbClose" type="button" aria-label="Tutup">✕</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
